@@ -1,6 +1,9 @@
 ﻿#pragma once
 #include <string>
 
+/**
+ * Перечисление возможных статусов заказа в жизненном цикле магазина.
+ */
 enum class OrderStatus {
     Created,
     Paid,
@@ -10,6 +13,9 @@ enum class OrderStatus {
     Returned
 };
 
+/**
+ * Преобразует значение OrderStatus в строковое представление для вывода.
+ */
 inline std::string toString(OrderStatus status) {
     switch (status) {
         case OrderStatus::Created:       return "Created";
