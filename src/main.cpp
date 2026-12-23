@@ -53,5 +53,16 @@ int main() {
         std::cout << "Issued. Status: " << toString(order->getStatus()) << "\n";
     }
 
+    // Edge-case checks: refund completed order and verify insufficient balance guard
+    if (order->refund()) {
+        std::cout << "Refunded. Status: " << toString(order->getStatus())
+                  << ", balance: " << customer->getBalance() << "\n";
+    }
+
+    Order* expensiveOrder = store.createOrder(101, *customer, 1);
+    expensiveOrder->addItem(*keyboard, 10); // 15000 > 5000
+    std::cout << "Expensive order pay result: "
+              << (expensiveOrder->pay() ? "OK" : "REJECTED") << "\n";
+
     return 0;
 }
